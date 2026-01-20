@@ -1,0 +1,292 @@
+{
+  "customerPersona": {
+    "id": "customer-1",
+    "name": "Sarah Jenkins",
+    "role": "Director of Customer Operations",
+    "company": "Nexus Logistics & Supply Co.",
+    "background": "Sarah has over 12 years of experience in supply chain management and customer success. She was recently tasked with digital transformation initiatives to modernize the company's legacy manual reporting systems and reduce operational overhead.",
+    "goals": [
+      "Reduce the volume of repetitive 'Where Is My Order' (WISMO) phone calls by at least 40%",
+      "Enable 24/7 customer access to financial documents without manual intervention from the billing department",
+      "Consolidate support ticket management into a single digital stream for better agent accountability"
+    ],
+    "painPoints": [
+      "Support staff are overwhelmed by manual requests for invoice PDFs and shipment updates",
+      "Lack of a centralized portal leads to fragmented customer data and slow response times",
+      "Current manual processes are prone to human error, resulting in incorrect shipping information being shared"
+    ],
+    "successMetrics": [
+      "Percentage decrease in support tickets related to order status and invoice requests",
+      "Customer portal adoption rate among the top 20% of high-volume clients",
+      "Average time-to-resolution for support tickets submitted via the new portal"
+    ],
+    "communicationStyle": "Direct and results-oriented; prefers concise weekly status updates with clear milestones and visual demonstrations of the UI.",
+    "technicalLevel": "semi-technical"
+  },
+  "userPersonas": [
+    {
+      "id": "user-1",
+      "name": "Marcus Chen",
+      "role": "B2B Procurement Officer",
+      "age": "34",
+      "occupation": "Purchasing Manager",
+      "background": "Marcus manages inventory for a regional retail chain and places high-volume orders weekly. He is highly organized and spends most of his workday navigating various vendor portals to reconcile accounts and verify stock arrivals.",
+      "goals": [
+        "Download multiple PDF invoices for monthly reconciliation without contacting billing",
+        "Quickly check the status of pending shipments to update internal inventory schedules",
+        "Maintain a clear record of support tickets for disputed shipments"
+      ],
+      "frustrations": [
+        "Wasting hours on the phone with support just to get a copy of a lost invoice",
+        "Lack of transparency regarding backordered items which delays his internal reporting"
+      ],
+      "behaviors": [
+        "Accesses the portal primarily during business hours via desktop",
+        "Uses the search and filter functions heavily to find specific historical orders",
+        "Prefers self-service logs over interacting with a live agent"
+      ],
+      "technicalLevel": "intermediate",
+      "frequency": "weekly",
+      "devices": [
+        "desktop",
+        "tablet"
+      ],
+      "accessibility": [
+        "High contrast mode preferred for long periods of screen time"
+      ]
+    },
+    {
+      "id": "user-2",
+      "name": "Elena Rodriguez",
+      "role": "Direct Consumer",
+      "age": "26",
+      "occupation": "Freelance Graphic Designer",
+      "background": "Elena is a digital native who values speed and aesthetic. She often orders specialized design hardware and expects real-time updates on her premium purchases while working late hours.",
+      "goals": [
+        "Track shipment locations in real-time from her smartphone",
+        "Upload photos of damaged packaging directly through a support ticket",
+        "Use dark mode to reduce eye strain during late-night work sessions"
+      ],
+      "frustrations": [
+        "Websites that aren't optimized for mobile browsers",
+        "Having to re-enter login credentials every time she wants to check a status"
+      ],
+      "behaviors": [
+        "Checks order status immediately after receiving a notification",
+        "Prefers attaching screenshots or photos rather than describing issues in text",
+        "Navigates via touch gestures on a mobile device"
+      ],
+      "technicalLevel": "advanced",
+      "frequency": "occasional",
+      "devices": [
+        "mobile"
+      ],
+      "accessibility": [
+        "None"
+      ]
+    },
+    {
+      "id": "user-3",
+      "name": "David Thompson",
+      "role": "Small Business Owner",
+      "age": "52",
+      "occupation": "General Contractor",
+      "background": "David runs a small construction firm and is often on-site. He is not particularly tech-savvy and finds complex navigation frustrating. He uses the portal primarily to ensure his materials are arriving on time for specific job sites.",
+      "goals": [
+        "Find the exact delivery date of a specific order with minimal clicks",
+        "Access the portal on a tablet while at a job site to show proof of order",
+        "Easily find the 'Help' section if something goes wrong with a delivery"
+      ],
+      "frustrations": [
+        "Small text and buttons that are hard to tap on a mobile screen",
+        "Complex jargon or confusing navigation menus"
+      ],
+      "behaviors": [
+        "Uses the portal in high-glare outdoor environments",
+        "Relies on the 'Order History' as a primary navigation point",
+        "Only logs in when there is a specific need or delay"
+      ],
+      "technicalLevel": "beginner",
+      "frequency": "monthly",
+      "devices": [
+        "tablet",
+        "mobile"
+      ],
+      "accessibility": [
+        "Large font sizes",
+        "High-visibility buttons"
+      ]
+    }
+  ],
+  "userStories": [
+    {
+      "id": "US-001",
+      "personaId": "David Thompson",
+      "epic": "Account & Platform Foundation",
+      "title": "Secure Mobile Authentication",
+      "story": "As David Thompson, I want to securely log in to the portal using my existing credentials so that I can access my order data while working remotely at job sites.",
+      "acceptanceCriteria": [
+        "Given a user enters valid credentials, when they submit the form, then the system must generate a JWT for session management.",
+        "Given an unauthenticated user, when they attempt to access protected routes, then they must be redirected to the login page.",
+        "Given a mobile user, when the session expires after inactivity, then they should be prompted to re-login without losing their current navigation context."
+      ],
+      "priority": "must-have",
+      "estimatedComplexity": "medium",
+      "dependencies": [],
+      "status": "draft"
+    },
+    {
+      "id": "US-002",
+      "personaId": "Elena Rodriguez",
+      "epic": "Account & Platform Foundation",
+      "title": "Dark Mode Toggle",
+      "story": "As Elena Rodriguez, I want to switch the interface to a dark mode theme so that I can view the app comfortably in low-light environments without eye strain.",
+      "acceptanceCriteria": [
+        "Given the user is on any page, when they toggle the theme switch, then the UI colors must invert to the defined dark palette immediately.",
+        "Given a user has selected dark mode, when they refresh the page or log out, then the preference must be persisted in local storage.",
+        "Given the system is in dark mode, when viewing text, then the contrast ratio must meet WCAG AA standards."
+      ],
+      "priority": "could-have",
+      "estimatedComplexity": "low",
+      "dependencies": [
+        "US-001"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "US-003",
+      "personaId": "David Thompson",
+      "epic": "Order Management & Tracking",
+      "title": "Responsive Order List",
+      "story": "As David Thompson, I want to view a responsive list of my recent orders on my tablet so that I can quickly show proof of purchase to clients on-site.",
+      "acceptanceCriteria": [
+        "Given a tablet viewport, when the order history loads, then the layout must adjust to a card-based view rather than a wide table.",
+        "Given the order list, when an order is clicked, then a detailed view must open showing items, dates, and costs.",
+        "Given a list of orders, when the API is fetching data, then a skeleton loader should be displayed to indicate activity."
+      ],
+      "priority": "must-have",
+      "estimatedComplexity": "medium",
+      "dependencies": [
+        "US-001"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "US-004",
+      "personaId": "Marcus Chen",
+      "epic": "Order Management & Tracking",
+      "title": "Pending Shipment Status",
+      "story": "As Marcus Chen, I want to quickly filter for only 'Pending' or 'In-Transit' shipments so that I can update my internal inventory schedules without searching through completed orders.",
+      "acceptanceCriteria": [
+        "Given the order history view, when I select the 'In-Transit' filter, then only orders with active shipments should be displayed.",
+        "Given the filtered list, when viewing the status column, then distinct color-coded badges should indicate the specific status.",
+        "Given no orders match the filter, when the list updates, then a 'No pending shipments found' message should appear."
+      ],
+      "priority": "should-have",
+      "estimatedComplexity": "low",
+      "dependencies": [
+        "US-003"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "US-005",
+      "personaId": "Elena Rodriguez",
+      "epic": "Order Management & Tracking",
+      "title": "Real-Time Tracking Integration",
+      "story": "As Elena Rodriguez, I want to see the real-time location of my package within the portal so that I don't have to call customer service to ask 'Where is my order?'.",
+      "acceptanceCriteria": [
+        "Given a specific order view, when the order is shipped, then a tracking number and direct link to the carrier's tracking page must be visible.",
+        "Given the API integration, when the carrier updates status, then the portal should reflect the latest 'Expected Delivery Date'.",
+        "Given a delivered item, when viewing the timeline, then the final delivery timestamp and location must be shown."
+      ],
+      "priority": "must-have",
+      "estimatedComplexity": "high",
+      "dependencies": [
+        "US-003"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "US-006",
+      "personaId": "David Thompson",
+      "epic": "Financial Documents",
+      "title": "Single Invoice PDF Generation",
+      "story": "As David Thompson, I want to download a PDF invoice for a specific past order so that I can file it for tax purposes immediately.",
+      "acceptanceCriteria": [
+        "Given an order detail view, when the user clicks 'Download Invoice', then a PDF file should be generated and downloaded within 5 seconds.",
+        "Given the generated PDF, when opened, then it must contain the correct company branding, tax ID, and line-item breakdown.",
+        "Given an order that has not been billed yet, when viewing the page, then the download button should be disabled with a tooltip explaining why."
+      ],
+      "priority": "must-have",
+      "estimatedComplexity": "medium",
+      "dependencies": [
+        "US-003"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "US-007",
+      "personaId": "Marcus Chen",
+      "epic": "Financial Documents",
+      "title": "Bulk Invoice Export",
+      "story": "As Marcus Chen, I want to select multiple orders and download their invoices simultaneously so that I can complete my monthly reconciliation without manual downloading.",
+      "acceptanceCriteria": [
+        "Given the order history list, when I use checkboxes to select multiple orders, then a 'Download Selected Invoices' action must become available.",
+        "Given the download action is triggered, when the server processes the request, then the user should receive a single ZIP file containing individual PDFs.",
+        "Given a selection of over 50 invoices, when requested, then the system should provide a progress indicator or background job notification."
+      ],
+      "priority": "should-have",
+      "estimatedComplexity": "high",
+      "dependencies": [
+        "US-006"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "US-008",
+      "personaId": "Elena Rodriguez",
+      "epic": "Customer Support Center",
+      "title": "Support Ticket Submission",
+      "story": "As Elena Rodriguez, I want to submit a support ticket regarding a specific order directly from the portal so that I don't have to sit on hold on the phone.",
+      "acceptanceCriteria": [
+        "Given the support page, when I select 'Report Issue', then I must be able to link the ticket to a specific order ID from a dropdown list.",
+        "Given the form is filled, when submitted, then a new ticket ID must be generated and displayed to the user.",
+        "Given a successful submission, when the page refreshes, then the ticket should appear in the 'My Support Requests' list with status 'Open'."
+      ],
+      "priority": "must-have",
+      "estimatedComplexity": "medium",
+      "dependencies": [
+        "US-001"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "US-009",
+      "personaId": "Elena Rodriguez",
+      "epic": "Customer Support Center",
+      "title": "Photo Upload for Claims",
+      "story": "As Elena Rodriguez, I want to upload photos of damaged packaging directly to my support ticket so that the resolution process can start immediately.",
+      "acceptanceCriteria": [
+        "Given the ticket submission form, when I tap the upload button on mobile, then it should trigger the native camera or file picker.",
+        "Given a selected file, when uploading, then the system must validate the file type (JPG/PNG) and size (max 5MB).",
+        "Given a successful upload, when reviewing the ticket, then a thumbnail preview of the image should be visible."
+      ],
+      "priority": "must-have",
+      "estimatedComplexity": "medium",
+      "dependencies": [
+        "US-008"
+      ],
+      "status": "draft"
+    }
+  ],
+  "epics": [
+    "Account & Platform Foundation",
+    "Order Management & Tracking",
+    "Financial Documents",
+    "Customer Support Center"
+  ],
+  "createdAt": 1768901452789,
+  "updatedAt": 1768901452789,
+  "version": 1
+}
